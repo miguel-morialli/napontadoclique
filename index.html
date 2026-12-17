@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Na ponta do clique | Calculadoras Financeiras e Trabalhistas</title>
+  <meta name="description" content="Use calculadoras gratuitas de MEI, rescisão CLT, seguro-desemprego, férias, juros compostos e CDB. Simulações com explicações e metodologia." />
+  <link rel="canonical" href="https://www.napontadoclique.com.br/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Na ponta do clique" />
+  <meta property="og:url" content="https://www.napontadoclique.com.br/" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Na ponta do clique | Calculadoras Financeiras e Trabalhistas" />
+  <meta property="og:description" content="Calculadoras gratuitas de MEI, direitos trabalhistas e investimentos, com explicações sobre os critérios utilizados." />
+  <meta property="og:image" content="https://www.napontadoclique.com.br/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Na ponta do clique | Calculadoras Financeiras e Trabalhistas" />
+  <meta name="twitter:description" content="Calculadoras gratuitas de MEI, direitos trabalhistas e investimentos." />
+  <meta name="twitter:image" content="https://www.napontadoclique.com.br/og-image.png" />
+  <meta name="theme-color" content="#0f766e" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Na ponta do clique",
+    "url": "https://www.napontadoclique.com.br/",
+    "inLanguage": "pt-BR",
+    "description": "Calculadoras gratuitas de MEI, direitos trabalhistas e investimentos.",
+    "dateModified": "2026-12-17"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Na ponta do clique",
+    "url": "https://www.napontadoclique.com.br/",
+    "email": "napontadoclique@gmail.com",
+    "founder": { "@type": "Person", "name": "Vinícius Yuri" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Todo trabalhador autônomo pode ser nanoempreendedor?","acceptedAnswer":{"@type":"Answer","text":"Não. Além do limite de receita, é necessário não ser optante pelo MEI, não possuir impedimentos e exercer ocupação permitida ao MEI."}},
+      {"@type":"Question","name":"O limite do MEI em 2027 é R$ 110 mil?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Ministério do Empreendedorismo informa o novo limite anual de R$ 110 mil para 2027, estabelecido pela Lei Complementar nº 238/2026."}},
+      {"@type":"Question","name":"A multa do FGTS é sempre de 40%?","acceptedAnswer":{"@type":"Answer","text":"Não. Na dispensa sem justa causa, em regra, é de 40%. No acordo previsto no art. 484-A da CLT, a indenização é de 20% quando o aviso prévio é indenizado."}},
+      {"@type":"Question","name":"O cálculo representa o valor líquido que vou receber?","acceptedAnswer":{"@type":"Answer","text":"Não. O resultado é bruto e não contempla todos os descontos, adicionais, médias remuneratórias, convenções coletivas ou particularidades contratuais."}},
+      {"@type":"Question","name":"Quantas parcelas posso receber?","acceptedAnswer":{"@type":"Answer","text":"Em regra, são de 3 a 5 parcelas. A quantidade depende da solicitação e do tempo de trabalho considerado pela legislação."}},
+      {"@type":"Question","name":"Qualquer demissão dá direito ao benefício?","acceptedAnswer":{"@type":"Answer","text":"Não. O seguro-desemprego formal é destinado, em regra, ao trabalhador dispensado sem justa causa que também cumpra os demais requisitos legais."}},
+      {"@type":"Question","name":"Posso vender 10 dias de férias?","acceptedAnswer":{"@type":"Answer","text":"Em regra, o empregado pode converter um terço do período de férias em abono pecuniário, observando o prazo para solicitar ao empregador."}},
+      {"@type":"Question","name":"O valor calculado é líquido?","acceptedAnswer":{"@type":"Answer","text":"Não. A ferramenta apresenta uma estimativa bruta antes de eventuais descontos aplicáveis."}},
+      {"@type":"Question","name":"O que acontece quando faço aportes mensais?","acceptedAnswer":{"@type":"Answer","text":"Cada aporte aumenta o saldo investido e passa a render nos períodos seguintes, de acordo com a taxa informada."}},
+      {"@type":"Question","name":"A calculadora considera inflação ou impostos?","acceptedAnswer":{"@type":"Answer","text":"Não. O resultado é nominal e não desconta inflação, taxas ou tributos."}},
+      {"@type":"Question","name":"CDB de 100% do CDI rende exatamente a Selic?","acceptedAnswer":{"@type":"Answer","text":"Não. CDI e Selic são indicadores relacionados, mas diferentes. Por isso, devem ser informados separadamente na comparação."}},
+      {"@type":"Question","name":"O CDB tem desconto de Imposto de Renda?","acceptedAnswer":{"@type":"Answer","text":"Em geral, CDBs para pessoa física seguem a tabela regressiva de IR sobre os rendimentos, conforme o prazo da aplicação. Pode haver IOF em resgates antes de 30 dias."}}
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 1.75rem 1rem; text-align: center; }
+    header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; }
+    header p { font-size: 0.95rem; opacity: 0.92; margin-top: 0.3rem; }
+    .header-nav { margin-top: .85rem; display: flex; justify-content: center; gap: 1.25rem; font-size: .9rem; }
+    .header-nav a { color: #fff; text-decoration: underline; text-underline-offset: 3px; opacity: .95; }
+    .header-nav a:hover { opacity: 1; }
+    .container { max-width: 960px; margin: 0 auto; padding: 1rem; }
+
+    .ad-slot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+      min-height: 90px;
+      margin: 1.25rem auto;
+      padding: 1.25rem 0.75rem 0.75rem;
+      overflow: hidden;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #64748b;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+    .ad-slot::before {
+      content: "Publicidade";
+      position: absolute;
+      top: 0.25rem;
+      left: 0.5rem;
+      color: #64748b;
+      font-size: 0.65rem;
+      line-height: 1;
+    }
+    .ad-slot--top { min-height: 100px; }
+    .ad-slot--bottom { min-height: 280px; }
+    .ad-slot ins { display: block; width: 100%; min-height: inherit; }
+    .ad-slot .ad-placeholder { max-width: 100%; }
+    @media (max-width: 600px) {
+      .ad-slot--top { min-height: 100px; }
+      .ad-slot--bottom { min-height: 250px; }
+    }
+
+    .tabs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.5rem; margin: 1rem 0 1.5rem;
+    }
+    .tab-btn {
+      background: var(--card); border: 1px solid var(--border); padding: 0.75rem 0.5rem;
+      border-radius: 10px; font-weight: 600; font-size: 0.85rem; color: var(--text);
+      cursor: pointer; transition: all 0.2s; text-align: center;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2); }
+    .badge-new { background: var(--accent); color: #000; font-size: 0.65rem; padding: 2px 6px; border-radius: 99px; margin-left: 4px; font-weight: 800; }
+
+    .calc-section { display: none; background: var(--card); padding: 1.5rem; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+    .calc-section.active { display: block; }
+    .calc-section h2 { font-size: 1.35rem; color: var(--primary-dark); margin-bottom: 0.35rem; }
+    .calc-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 1rem; background: #fff;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
+
+    .btn-row { display: flex; gap: 0.75rem; }
+    .btn-calc {
+      flex: 1; background: var(--primary); color: #fff; border: none; padding: 0.9rem;
+      border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .btn-clear {
+      background: #e2e8f0; color: var(--text); border: none; padding: 0.9rem 1.2rem;
+      border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-clear:hover { background: #cbd5e1; }
+
+    .result-box {
+      display: none; margin-top: 1.5rem; padding: 1.25rem; border-radius: 10px;
+      background: var(--success-bg); border: 1px solid #a7f3d0; color: var(--success-text);
+    }
+    .result-box h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .result-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(6, 95, 70, 0.12); font-size: 0.95rem; }
+    .result-row:last-of-type { border-bottom: none; font-weight: 800; font-size: 1.08rem; padding-top: 0.75rem; }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.45; }
+    .result-disclaimer {
+      margin-top: 1rem; padding: 0.7rem 0.85rem; border-left: 3px solid var(--primary);
+      border-radius: 6px; background: #f1f5f9; color: var(--muted);
+      font-size: 0.78rem; line-height: 1.45;
+    }
+
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+    footer a { color: var(--primary); text-decoration: none; margin: 0 0.5rem; cursor: pointer; }
+    footer a:hover { text-decoration: underline; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; padding: 1rem; overflow-y: auto; }
+    .modal-content { background: #fff; max-width: 650px; margin: 2rem auto; padding: 1.5rem; border-radius: 12px; position: relative; }
+    .close-modal { float: right; font-weight: bold; cursor: pointer; font-size: 1.3rem; color: var(--muted); }
+    .seo-content { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text); }
+    .seo-content h3 { font-size: 1.15rem; margin: 0 0 .65rem; color: var(--primary-dark); }
+    .seo-content h4 { font-size: 1rem; margin: 1rem 0 .4rem; }
+    .seo-content p { margin: .55rem 0; line-height: 1.65; }
+    .seo-content details { padding: .7rem 0; border-bottom: 1px solid var(--border); }
+    .seo-content summary { cursor: pointer; font-weight: 650; }
+    .seo-content details p { margin-bottom: 0; }
+    .source-note { font-size: .82rem; color: var(--muted); }
+    .source-note a { color: var(--primary-dark); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .cookie-notice {
+      position: fixed;
+      z-index: 100;
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, .18);
+      color: var(--text);
+    }
+    .cookie-notice[hidden] { display: none; }
+    .cookie-notice__text { flex: 1; min-width: 0; }
+    .cookie-notice__text p { margin-top: .25rem; font-size: .85rem; }
+    .cookie-notice__text a { color: var(--primary-dark); }
+    .cookie-notice__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .cookie-notice__actions button { padding: .65rem .8rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); font-weight: 650; cursor: pointer; }
+    #cookie-accept { background: var(--primary); border-color: var(--primary); color: #fff; }
+    @media (max-width: 600px) {
+      .cookie-notice { flex-direction: column; align-items: stretch; }
+      .cookie-notice__actions { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .calc-section { padding: 1rem; }
+      .btn-row { flex-direction: column; }
+      .btn-clear { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Na ponta do clique</h1>
+  <p>Calculadoras financeiras e trabalhistas gratuitas, com explicações claras para ajudar nas suas decisões.</p>
+  <nav class="header-nav" aria-label="Navegação principal">
+    <a href="/sobre.html">Sobre</a>
+    <a href="/contato.html">Contato</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="ad-slot ad-slot--top" id="ad-top" aria-label="Espaço de publicidade">
+    <span class="ad-placeholder">Espaço reservado para anúncio responsivo. Configure o ID do editor e o slot do AdSense antes de ativar.</span>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Calculadoras disponíveis">
+    <button type="button" role="tab" class="tab-btn active" aria-controls="mei" aria-selected="true">Impostos MEI & Nano <span class="badge-new">2027</span></button>
+    <button type="button" role="tab" class="tab-btn" aria-controls="rescisao" aria-selected="false">Rescisão CLT</button>
+    <button type="button" role="tab" class="tab-btn" aria-controls="seguro" aria-selected="false">Seguro-Desemprego</button>
+    <button type="button" role="tab" class="tab-btn" aria-controls="ferias" aria-selected="false">Férias + 1/3</button>
+    <button type="button" role="tab" class="tab-btn" aria-controls="juros" aria-selected="false">Juros Compostos</button>
+    <button type="button" role="tab" class="tab-btn" aria-controls="cdb" aria-selected="false">Poupança vs CDB</button>
+  </nav>
+<section id="mei" role="tabpanel" aria-label="Calculadora de impostos MEI" aria-hidden="false" class="calc-section active">
+  <h2>Calculadora de Impostos 2027: Nanoempreendedor, MEI e Simples</h2>
+  <p class="calc-desc">Descubra seu enquadramento com as regras da Reforma Tributária e LC 238/2026 (Teto MEI R$ 110 mil/ano e Salário Mínimo base R$ 1.743).</p>
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="mei-fat">Faturamento Mensal Médio (R$)</label>
+      <input type="number" id="mei-fat" placeholder="Ex: 4500" min="0" step="0.01" />
+    </div>
+    <div class="form-group">
+      <label for="mei-ativ">Tipo de Atividade</label>
+      <select id="mei-ativ">
+        <option value="servicos">Prestação de Serviços</option>
+        <option value="comercio">Comércio ou Indústria</option>
+        <option value="ambos">Comércio e Serviços</option>
+        <option value="app">Motorista de App / Entregador</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="mei-cnpj">Já possui CNPJ ativo?</label>
+      <select id="mei-cnpj">
+        <option value="nao">Não (Atuo como Pessoa Física / CPF)</option>
+        <option value="sim">Sim (Já sou MEI)</option>
+      </select>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-calc" onclick="calcMEI()">Simular Enquadramento 2027</button>
+    <button class="btn-clear" onclick="clearBox('mei', 'res-mei')">Limpar</button>
+  </div>
+  <div id="res-mei" class="result-box"></div>
+
+  <article class="seo-content">
+    <h3>Como funciona o enquadramento como MEI ou nanoempreendedor?</h3>
+    <p>O enquadramento depende da atividade exercida, da receita bruta e dos demais requisitos legais. Para 2027, o limite anual do MEI foi elevado para R$ 110.000. A referência de receita para nanoempreendedor é inferior a R$ 55.000 por ano, desde que a pessoa não seja optante pelo MEI e exerça ocupação permitida.</p>
+    <p>Para motoristas de transporte privado individual e entregadores de bens por aplicativo, a Receita Federal orienta considerar 25% do valor bruto recebido como receita bruta para a regra específica do nanoempreendedor. A simulação não substitui a verificação da ocupação e das demais condições legais.</p>
+    <h4>Como o DAS do MEI é estimado?</h4>
+    <p>A estimativa considera 5% do salário mínimo como contribuição previdenciária, acrescida do valor fixo de ISS para serviços, ICMS para comércio/indústria ou ambos quando aplicável. O salário mínimo de R$ 1.743 usado nesta versão é uma projeção para 2027 e deve ser confirmado pelo ato oficial antes do lançamento.</p>
+    <h4>Perguntas frequentes</h4>
+    <details><summary>Todo trabalhador autônomo pode ser nanoempreendedor?</summary><p>Não. Além do limite de receita, é necessário não ser optante pelo MEI, não possuir impedimentos e exercer ocupação permitida ao MEI.</p></details>
+    <details><summary>O limite do MEI em 2027 é R$ 110 mil?</summary><p>Sim. O Ministério do Empreendedorismo informa o novo limite anual de R$ 110 mil para 2027, estabelecido pela Lei Complementar nº 238/2026.</p></details>
+    <p class="source-note">Fontes: <a href="https://www.gov.br/memp/pt-br/prospera-mei/teto-do-mei" target="_blank" rel="noopener noreferrer">Ministério do Empreendedorismo — Teto do MEI</a> · <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf" target="_blank" rel="noopener noreferrer">Receita Federal — Guia sobre CNPJ para pessoas físicas</a>.</p>
+  </article>
+</section>
+
+<section id="rescisao" role="tabpanel" aria-label="Calculadora rescisao" aria-hidden="true" class="calc-section">
+  <h2>Calculadora de Rescisão Trabalhista (CLT)</h2>
+  <p class="calc-desc">Estime os valores a receber na saída da empresa (saldo de salário, 13º, férias proporcionais e multa do FGTS).</p>
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="resc-sal">Último Salário Bruto (R$)</label>
+      <input type="number" id="resc-sal" placeholder="Ex: 2800" min="0" step="0.01" />
+    </div>
+    <div class="form-group">
+      <label for="resc-motivo">Motivo da Saída</label>
+      <select id="resc-motivo">
+        <option value="sem_justa">Demissão sem justa causa</option>
+        <option value="pedido">Pedido de demissão</option>
+        <option value="acordo">Acordo comum (Art. 484-A)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="resc-dias">Dias trabalhados no mês da saída</label>
+      <input type="number" id="resc-dias" min="0" max="31" placeholder="Ex: 15" />
+    </div>
+    <div class="form-group">
+      <label for="resc-meses">Avos de 13º salário (0 a 12)</label>
+      <input type="number" id="resc-meses" min="0" max="12" step="1" placeholder="Ex: 8" />
+    </div>
+    <div class="form-group">
+      <label for="resc-ferias-meses">Avos de férias proporcionais (0 a 12)</label>
+      <input type="number" id="resc-ferias-meses" min="0" max="12" step="1" placeholder="Ex: 6" />
+    </div>
+    <div class="form-group">
+      <label for="resc-anos">Anos completos de serviço para aviso prévio</label>
+      <input type="number" id="resc-anos" min="0" max="20" step="1" value="0" />
+    </div>
+    <div class="form-group">
+      <label for="resc-aviso">Tipo de aviso prévio</label>
+      <select id="resc-aviso">
+        <option value="indenizado">Indenizado</option>
+        <option value="trabalhado">Trabalhado</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="resc-venc">Possui férias vencidas?</label>
+      <select id="resc-venc">
+        <option value="nao">Não</option>
+        <option value="sim">Sim (1 período completo)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="resc-fgts">Base para cálculo da multa do FGTS (R$)</label>
+      <input type="number" id="resc-fgts" min="0" step="0.01" placeholder="Ex: 6000" />
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-calc" onclick="calcRescisao()">Calcular Rescisão</button>
+    <button class="btn-clear" onclick="clearBox('rescisao', 'res-rescisao')">Limpar</button>
+  </div>
+  <div id="res-rescisao" class="result-box"></div>
+
+  <article class="seo-content">
+    <h3>Quais verbas podem entrar no cálculo da rescisão CLT?</h3>
+    <p>Conforme o motivo do desligamento, podem existir saldo de salário, 13º proporcional, férias adquiridas ou proporcionais acrescidas de um terço, aviso prévio e indenização do FGTS. Nem todas as parcelas são devidas em todas as modalidades de desligamento.</p>
+    <p>Esta simulação é simplificada: os avos de 13º e férias devem ser informados separadamente, e a base da multa do FGTS deve corresponder à base rescisória correta. O aviso prévio indenizado é estimado pela regra de 30 dias acrescidos de 3 dias por ano completo de serviço, limitado a 90 dias. A projeção do aviso pode alterar os avos de 13º e férias.</p>
+    <h4>Perguntas frequentes</h4>
+    <details><summary>A multa do FGTS é sempre de 40%?</summary><p>Não. Na dispensa sem justa causa, em regra, é de 40%. No acordo previsto no art. 484-A da CLT, a indenização é de 20% quando o aviso prévio é indenizado.</p></details>
+    <details><summary>O cálculo representa o valor líquido que vou receber?</summary><p>Não. O resultado é bruto e não contempla todos os descontos, adicionais, médias remuneratórias, convenções coletivas ou particularidades contratuais.</p></details>
+  </article>
+</section>
+
+<section id="seguro" role="tabpanel" aria-label="Calculadora seguro" aria-hidden="true" class="calc-section">
+  <h2>Calculadora de Seguro-Desemprego</h2>
+  <p class="calc-desc">Veja o valor estimado de cada parcela e quantas parcelas você tem direito.</p>
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="seg-sal">Média dos últimos 3 salários (R$)</label>
+      <input type="number" id="seg-sal" min="0" step="0.01" placeholder="Ex: 2400" />
+    </div>
+    <div class="form-group">
+      <label for="seg-vez">Quantas vezes já pediu o benefício?</label>
+      <select id="seg-vez">
+        <option value="1">1ª solicitação</option>
+        <option value="2">2ª solicitação</option>
+        <option value="3">3ª solicitação ou mais</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="seg-meses">Meses trabalhados na janela legal da solicitação</label>
+      <input type="number" id="seg-meses" min="0" max="36" placeholder="Ex: 24" />
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-calc" onclick="calcSeguro()">Calcular Seguro-Desemprego</button>
+    <button class="btn-clear" onclick="clearBox('seguro', 'res-seguro')">Limpar</button>
+  </div>
+  <div id="res-seguro" class="result-box"></div>
+
+  <article class="seo-content">
+    <h3>Como é calculado o seguro-desemprego?</h3>
+    <p>O valor da parcela considera a média salarial aplicável e a tabela vigente no momento do requerimento. O número de parcelas depende do histórico de solicitações e do tempo trabalhado nos períodos legais de referência.</p>
+    <p>Os limites e faixas informados pelo Ministério do Trabalho são atualizados anualmente. Como a tabela oficial de 2027 ainda não foi publicada nesta versão, o simulador usa as faixas de cálculo de 2026 e indica o piso projetado de 2027 apenas como referência provisória. O resultado deve ser atualizado quando o MTE divulgar a nova tabela.</p>
+    <h4>Perguntas frequentes</h4>
+    <details><summary>Quantas parcelas posso receber?</summary><p>Em regra, são de 3 a 5 parcelas. A quantidade depende da solicitação e do tempo de trabalho considerado pela legislação.</p></details>
+    <details><summary>Qualquer demissão dá direito ao benefício?</summary><p>Não. O seguro-desemprego formal é destinado, em regra, ao trabalhador dispensado sem justa causa que também cumpra os demais requisitos legais.</p></details>
+    <p class="source-note">Fonte: <a href="https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego/" target="_blank" rel="noopener noreferrer">Ministério do Trabalho e Emprego — Tabela de 2026</a>.</p>
+  </article>
+</section>
+
+<section id="ferias" role="tabpanel" aria-label="Calculadora ferias" aria-hidden="true" class="calc-section">
+  <h2>Calculadora de Férias + 1/3 Constitucional</h2>
+  <p class="calc-desc">Calcule quanto vai cair na sua conta antes de sair de descanso (com opção de vender 10 dias).</p>
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="fer-sal">Salário Bruto Mensal (R$)</label>
+      <input type="number" id="fer-sal" min="0" step="0.01" placeholder="Ex: 3000" />
+    </div>
+    <div class="form-group">
+      <label for="fer-dias">Dias de férias que vai tirar</label>
+      <select id="fer-dias">
+        <option value="30">30 dias (sem venda)</option>
+        <option value="20">20 dias (com venda de 10 dias)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="fer-abono">Vender 10 dias (Abono Pecuniário)?</label>
+      <select id="fer-abono">
+        <option value="nao">Não</option>
+        <option value="sim">Sim (Receber 10 dias em dinheiro)</option>
+      </select>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-calc" onclick="calcFerias()">Calcular Férias</button>
+    <button class="btn-clear" onclick="clearBox('ferias', 'res-ferias')">Limpar</button>
+  </div>
+  <div id="res-ferias" class="result-box"></div>
+
+  <article class="seo-content">
+    <h3>Como calcular férias com adicional de um terço?</h3>
+    <p>A remuneração das férias considera o salário correspondente aos dias de descanso acrescido do adicional constitucional de um terço. O empregado pode converter em abono pecuniário um terço do período a que tiver direito, observadas as regras e o prazo legal.</p>
+    <p>Quando a opção é vender 10 dias de um período de 30 dias, o descanso remunerado considerado nesta calculadora passa a ser de 20 dias. O resultado é bruto e não estima INSS ou IRRF, pois os descontos dependem da composição da remuneração e das regras tributárias aplicáveis.</p>
+    <h4>Perguntas frequentes</h4>
+    <details><summary>Posso vender 10 dias de férias?</summary><p>Em regra, o empregado pode converter um terço do período de férias em abono pecuniário, observando o prazo para solicitar ao empregador.</p></details>
+    <details><summary>O valor calculado é líquido?</summary><p>Não. A ferramenta apresenta uma estimativa bruta antes de eventuais descontos aplicáveis.</p></details>
+  </article>
+</section>
+  <section id="juros" role="tabpanel" aria-label="Calculadora juros" aria-hidden="true" class="calc-section">
+    <h2>Calculadora de Juros Compostos</h2>
+    <p class="calc-desc">Simule o crescimento do seu patrimônio investindo todos os meses.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="jur-ini">Valor Inicial (R$)</label>
+        <input type="number" id="jur-ini" min="0" step="0.01" placeholder="Ex: 1000" />
+      </div>
+      <div class="form-group">
+        <label for="jur-men">Aporte Mensal (R$)</label>
+        <input type="number" id="jur-men" min="0" step="0.01" placeholder="Ex: 300" />
+      </div>
+      <div class="form-group">
+        <label for="jur-taxa">Taxa de Juros Mensal (%)</label>
+        <input type="number" id="jur-taxa" min="0" step="0.01" placeholder="Ex: 0.85" />
+      </div>
+      <div class="form-group">
+        <label for="jur-anos">Período (em anos)</label>
+        <input type="number" id="jur-anos" min="1" max="60" placeholder="Ex: 10" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-calc" onclick="calcJuros()">Simular Investimento</button>
+      <button class="btn-clear" onclick="clearBox('juros', 'res-juros')">Limpar</button>
+    </div>
+    <div id="res-juros" class="result-box"></div>
+
+    <article class="seo-content">
+      <h3>O que são juros compostos?</h3>
+      <p>Nos juros compostos, os rendimentos de cada período passam a integrar o saldo sobre o qual os juros seguintes são calculados. A simulação considera taxa mensal constante e aportes realizados ao final de cada mês.</p>
+      <p>O resultado é uma projeção matemática, não uma promessa de rentabilidade. Taxas, impostos, inflação, custos e oscilações de mercado podem alterar o resultado real.</p>
+      <h4>Perguntas frequentes</h4>
+      <details><summary>O que acontece quando faço aportes mensais?</summary><p>Cada aporte aumenta o saldo investido e passa a render nos períodos seguintes, de acordo com a taxa informada.</p></details>
+      <details><summary>A calculadora considera inflação ou impostos?</summary><p>Não. O resultado é nominal e não desconta inflação, taxas ou tributos.</p></details>
+    </article>
+
+    <article class="seo-content" aria-labelledby="previdencia-juros-titulo">
+      <h3 id="previdencia-juros-titulo">Previdência pública e juros compostos: por que construir sua própria reserva financeira</h3>
+      <p>Durante décadas, o pacto social no Brasil parecia simples: trabalhar por 30 ou 35 anos, contribuir mensalmente para o Instituto Nacional do Seguro Social (INSS) e, ao final da jornada, descansar com uma aposentadoria garantida pelo Estado. Hoje, essa conta não fecha mais — e insistir nela pode custar a sua tranquilidade financeira no futuro.</p>
+      <p>Entender a dinâmica atual da Previdência Social e dominar a matemática dos juros compostos deixou de ser um assunto restrito a economistas. Tornou-se uma questão de sobrevivência financeira.</p>
+
+      <h4>A matemática que não fecha: o desafio estrutural do INSS</h4>
+      <p>O sistema previdenciário brasileiro opera sob o modelo de repartição simples. Na prática, isso significa que o dinheiro descontado do seu salário hoje não vai para uma conta individual rendendo para o seu futuro; ele é usado imediatamente para pagar os aposentados e pensionistas atuais. A promessa é de que, quando chegar a sua vez, uma nova geração de trabalhadores fará o mesmo por você.</p>
+      <p>O problema é que a pirâmide etária brasileira está virando de cabeça para baixo. De acordo com projeções demográficas e orçamentárias, a população idosa cresce em ritmo acelerado enquanto a taxa de natalidade cai. A proporção de trabalhadores ativos para cada aposentado encolhe ano após ano, ao mesmo tempo em que o avanço da informalidade e do trabalho por aplicativos reduz a base de contribuintes regulares.</p>
+      <p>O resultado já aparece nas contas públicas: o déficit do Regime Geral de Previdência Social supera a marca de R$ 330 bilhões anuais e tende a crescer exponencialmente nas próximas décadas.</p>
+
+      <h4>O que esperar dos próximos reajustes?</h4>
+      <p>Para evitar um colapso fiscal, novas reformas e ajustes no sistema previdenciário não são apenas uma possibilidade, mas uma necessidade matemática. Para quem está no mercado de trabalho hoje, o cenário futuro aponta para caminhos inevitáveis:</p>
+      <ul>
+        <li><strong>Aumento da idade mínima:</strong> Com a expectativa de vida maior, a tendência é que a idade exigida para se aposentar continue subindo gradualmente, aproximando-se de patamares já vistos em países europeus.</li>
+        <li><strong>Tempo maior de contribuição:</strong> Exigências mais rígidas para atingir o valor integral do benefício.</li>
+        <li><strong>Perda do poder de compra:</strong> O teto do INSS nem sempre acompanha a inflação real do custo de vida na terceira idade (como planos de saúde e medicamentos), o que significa que mesmo quem contribui pelo máximo tende a sofrer uma queda brusca no padrão de vida ao se aposentar.</li>
+      </ul>
+      <p>Em resumo: o INSS continuará existindo como uma rede básica de proteção social, mas depender exclusivamente dele é aceitar que o governo decida quando você vai parar de trabalhar e quanto você vai ganhar.</p>
+
+      <h4>Juros compostos: a oitava maravilha trabalhando a seu favor</h4>
+      <p>Se o sistema público sofre com o passar do tempo, os seus investimentos pessoais se beneficiam exatamente dele. É aqui que entram os juros compostos, popularmente conhecidos como "juros sobre juros".</p>
+      <p>Diferente dos juros simples — onde o rendimento incide apenas sobre o valor inicial que você aplicou —, nos juros compostos o lucro de cada mês é incorporado ao seu patrimônio e passa a gerar novos lucros nos meses seguintes. No início, o crescimento parece lento, quase imperceptível. Mas, com constância, a curva deixa de ser uma linha reta e se transforma em uma explosão exponencial.</p>
+      <p>Veja o impacto prático do tempo em uma simulação simples: imagine investir R$ 500 por mês a uma taxa média de 8% ao ano:</p>
+      <ul>
+        <li>Em 10 anos: Você terá tirado do bolso R$ 60.000,00 e acumulado aproximadamente R$ 90.062,00 (R$ 30 mil vieram apenas dos rendimentos).</li>
+        <li>Em 20 anos: Você terá investido R$ 120.000,00, mas seu patrimônio será de cerca de R$ 284.500,00. Aqui, os juros já superaram o valor que você aportou.</li>
+        <li>Em 30 anos: Com R$ 180.000,00 investidos ao longo do tempo, você acumularia mais de R$ 704.275,00. Mais de R$ 524 mil vieram exclusivamente da força do tempo multiplicando seu dinheiro.</li>
+      </ul>
+
+      <h4>Por que começar a investir agora?</h4>
+      <p>Investir não é sobre ficar rico da noite para o dia, nem exige grandes somas de dinheiro para começar. É sobre comprar autonomia. Quando você constrói a sua própria reserva financeira:</p>
+      <ol>
+        <li><strong>Você assume o controle:</strong> Você decide a idade em que deseja diminuir o ritmo ou parar de trabalhar, sem depender da aprovação de leis no Congresso.</li>
+        <li><strong>Você protege seu padrão de vida:</strong> Seus investimentos complementam (ou até superam) o benefício público, garantindo conforto na velhice.</li>
+        <li><strong>O tempo faz o trabalho pesado:</strong> Quem começa aos 25 anos precisa investir uma fração do que precisará investir quem deixa para começar aos 45 anos para atingir o mesmo patrimônio.</li>
+      </ol>
+      <p>O INSS foi desenhado para uma realidade demográfica que não existe mais. Assumir as rédeas da sua vida financeira hoje, aproveitando a força dos juros compostos, é a única garantia real de que o seu "eu do futuro" terá a liberdade e a dignidade que você trabalha tanto para conquistar.</p>
+    </article>
+  </section>
+
+  <section id="cdb" role="tabpanel" aria-label="Calculadora cdb" aria-hidden="true" class="calc-section">
+    <h2>Comparador: Poupança vs. CDB (100% do CDI)</h2>
+    <p class="calc-desc">Veja quanto dinheiro você deixa na mesa mantendo suas economias na poupança tradicional.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="cdb-val">Valor Investido (R$)</label>
+        <input type="number" id="cdb-val" min="0" step="0.01" placeholder="Ex: 5000" />
+      </div>
+      <div class="form-group">
+        <label for="cdb-meses">Prazo (em meses)</label>
+        <input type="number" id="cdb-meses" min="1" max="360" placeholder="Ex: 24" />
+      </div>
+      <div class="form-group">
+        <label for="cdb-cdi">Taxa CDI anual (%)</label>
+        <input type="number" id="cdb-cdi" min="0" max="100" step="0.01" placeholder="Ex: 13,65" />
+      </div>
+      <div class="form-group">
+        <label for="cdb-selic">Taxa Selic anual (%)</label>
+        <input type="number" id="cdb-selic" min="0" max="100" step="0.01" placeholder="Ex: 13,75" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-calc" onclick="calcCDB()">Comparar Rendimentos</button>
+      <button class="btn-clear" onclick="clearBox('cdb', 'res-cdb')">Limpar</button>
+    </div>
+    <div id="res-cdb" class="result-box"></div>
+
+    <article class="seo-content">
+      <h3>Qual é a diferença entre CDB e poupança?</h3>
+      <p>Um CDB pode oferecer remuneração vinculada ao CDI e está sujeito à tributação do Imposto de Renda sobre os rendimentos, conforme o prazo. A poupança segue uma regra própria de remuneração, que depende da meta Selic, além da Taxa Referencial (TR).</p>
+      <p>Para evitar confundir indicadores, informe separadamente CDI e Selic. Esta comparação usa 100% do CDI, aplica a tabela regressiva de IR por prazo e considera a remuneração básica da poupança sem adicionar a TR. Por isso, o resultado da poupança é aproximado e pode ficar abaixo do rendimento efetivo quando a TR for positiva. Não inclui taxas, carência, risco de crédito ou diferenças entre produtos.</p>
+      <h4>Perguntas frequentes</h4>
+      <details><summary>CDB de 100% do CDI rende exatamente a Selic?</summary><p>Não. CDI e Selic são indicadores relacionados, mas diferentes. Por isso, devem ser informados separadamente na comparação.</p></details>
+      <details><summary>O CDB tem desconto de Imposto de Renda?</summary><p>Em geral, CDBs para pessoa física seguem a tabela regressiva de IR sobre os rendimentos, conforme o prazo da aplicação. Pode haver IOF em resgates antes de 30 dias.</p></details>
+    </article>
+  </section>
+
+  <div class="ad-slot ad-slot--bottom" id="ad-bottom" aria-label="Espaço de publicidade">
+    <span class="ad-placeholder">Espaço reservado para anúncio responsivo. Configure o ID do editor e o slot do AdSense antes de ativar.</span>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 <strong>Na ponta do clique</strong> — Todos os direitos reservados.</p>
+  <p style="margin-top:0.5rem;">
+    <a href="/privacidade.html">Política de Privacidade</a> |
+    <a href="/termos.html">Termos de Uso</a> |
+    <a href="/sobre.html">Sobre</a> |
+    <a href="/contato.html">Contato</a>
+  </p>
+</footer>
+
+<section id="cookie-notice" class="cookie-notice" role="dialog" aria-label="Preferências de cookies" aria-live="polite" hidden>
+  <div class="cookie-notice__text">
+    <strong>Preferências de cookies</strong>
+    <p>Utilizamos cookies e tecnologias semelhantes para o funcionamento do site e, quando autorizados, para publicidade. Consulte nossa <a href="/privacidade.html">Política de Privacidade</a>.</p>
+  </div>
+  <div class="cookie-notice__actions">
+    <button type="button" id="cookie-reject">Rejeitar não essenciais</button>
+    <button type="button" id="cookie-accept">Aceitar</button>
+  </div>
+</section>
+<script>
+const ADSENSE_CONFIG = {
+  publisherId: 'ca-pub-XXXXXXXXXXXXXXXX',
+  slots: {
+    top: 'ID_DO_SLOT_TOPO',
+    bottom: 'ID_DO_SLOT_RODAPE'
+  }
+};
+
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+function adicionarAviso(box) {
+  box.insertAdjacentHTML('beforeend', '<p class="result-disclaimer">Aviso: este resultado é uma estimativa de caráter informativo e educativo. Não substitui a análise ou o atendimento de um profissional habilitado na área. Verifique as informações antes de tomar decisões.</p>');
+}
+
+function openTab(id, btn, updateHash = true) {
+  const section = document.getElementById(id);
+  const tabButton = btn || document.querySelector(`.tab-btn[aria-controls="${id}"]`);
+  if (!section || !tabButton) return;
+  document.querySelectorAll('.calc-section').forEach(s => {
+    s.classList.remove('active');
+    s.setAttribute('aria-hidden', 'true');
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  section.classList.add('active');
+  section.setAttribute('aria-hidden', 'false');
+  tabButton.classList.add('active');
+  tabButton.setAttribute('aria-selected', 'true');
+  if (updateHash && location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+}
+
+function clearBox(secId, resId) {
+  document.querySelectorAll(`#${secId} input`).forEach(i => { i.value = ''; });
+  const box = document.getElementById(resId);
+  box.style.display = 'none';
+  box.innerHTML = '';
+}
+
+function calcMEI() {
+  const faturamentoMensal = Number(document.getElementById('mei-fat').value);
+  const atividade = document.getElementById('mei-ativ').value;
+  const jaMei = document.getElementById('mei-cnpj').value === 'sim';
+  const box = document.getElementById('res-mei');
+  if (!Number.isFinite(faturamentoMensal) || faturamentoMensal <= 0) {
+    box.innerHTML = '<p class="note">Informe um faturamento mensal maior que zero.</p>';
+    box.style.display = 'block';
+    return;
+  }
+
+  const faturamentoAnual = faturamentoMensal * 12;
+  const receitaNano = atividade === 'app' ? faturamentoAnual * 0.25 : faturamentoAnual;
+  const limiteNano = 55000;
+  const limiteMei = 110000;
+  const salarioMinimoProjetado2027 = 1743;
+  const contribuicaoInss = salarioMinimoProjetado2027 * 0.05;
+  const adicional = atividade === 'servicos' || atividade === 'app' ? 5 : atividade === 'comercio' ? 1 : 6;
+  let enquadramento;
+  let impostoMensal = null;
+  let detalhes;
+
+  if (!jaMei && receitaNano < limiteNano) {
+    enquadramento = 'Possível nanoempreendedor';
+    impostoMensal = 0;
+    detalhes = atividade === 'app'
+      ? `Para esta atividade, a simulação considera 25% do faturamento bruto como receita: ${brl(receitaNano)} por ano. O limite de referência é inferior a ${brl(limiteNano)} anuais. É necessário confirmar a ocupação e os demais requisitos legais.`
+      : `A receita anual considerada é ${brl(receitaNano)}. O limite de referência é inferior a ${brl(limiteNano)} anuais. É necessário confirmar a ocupação permitida e os demais requisitos legais.`;
+  } else if (faturamentoAnual <= limiteMei) {
+    enquadramento = 'Possível MEI';
+    impostoMensal = contribuicaoInss + adicional;
+    detalhes = `DAS estimado em ${brl(impostoMensal)}: 5% do salário mínimo projetado de R$ 1.743, mais ${brl(adicional)} de tributo fixo. O valor do salário mínimo de 2027 ainda depende de formalização oficial. Confirme se a ocupação é permitida ao MEI.`;
+  } else {
+    enquadramento = 'Acima do limite anual do MEI';
+    detalhes = `O faturamento bruto projetado é ${brl(faturamentoAnual)}, acima do limite de ${brl(limiteMei)}. O enquadramento e os tributos de eventual microempresa dependem da atividade, receita acumulada e regras do Simples Nacional; não é possível estimar a alíquota apenas com estes dados.`;
+  }
+
+  box.style.display = 'block';
+  box.innerHTML = `
+    <h3>Resultado estimado do enquadramento</h3>
+    <div class="result-row"><span>Faturamento anual bruto:</span><span>${brl(faturamentoAnual)}</span></div>
+    ${atividade === 'app' && !jaMei ? `<div class="result-row"><span>Receita considerada para nano:</span><span>${brl(receitaNano)}</span></div>` : ''}
+    <div class="result-row"><span>Enquadramento possível:</span><span>${enquadramento}</span></div>
+    ${impostoMensal !== null ? `<div class="result-row"><span>Tributo mensal estimado:</span><span>${brl(impostoMensal)}</span></div>` : ''}
+    <p class="note">${detalhes}</p>
+  `;
+  adicionarAviso(box);
+}
+
+function calcRescisao() {
+  const sal = Number(document.getElementById('resc-sal').value);
+  const motivo = document.getElementById('resc-motivo').value;
+  const dias = Number(document.getElementById('resc-dias').value);
+  const avos13 = Number(document.getElementById('resc-meses').value);
+  const avosFerias = Number(document.getElementById('resc-ferias-meses').value);
+  const anos = Number(document.getElementById('resc-anos').value);
+  const tipoAviso = document.getElementById('resc-aviso').value;
+  const venc = document.getElementById('resc-venc').value;
+  const fgts = Number(document.getElementById('resc-fgts').value);
+  const box = document.getElementById('res-rescisao');
+
+  const campos = [sal, dias, avos13, avosFerias, anos, fgts];
+  if (campos.some(v => !Number.isFinite(v) || v < 0) || sal <= 0 || dias > 31 || avos13 > 12 || avosFerias > 12 || anos > 20) {
+    box.innerHTML = '<p class="note">Confira os campos: salário maior que zero, dias entre 0 e 31, avos entre 0 e 12 e anos completos entre 0 e 20.</p>';
+    box.style.display = 'block';
+    return;
+  }
+
+  const saldoSal = (sal / 30) * dias;
+  const decimo = (sal / 12) * avos13;
+  const feriasProp = (sal / 12) * avosFerias * (4 / 3);
+  const feriasVenc = venc === 'sim' ? sal * (4 / 3) : 0;
+  const diasAviso = Math.min(90, 30 + (3 * anos));
+  let aviso = 0;
+  let multaFgts = 0;
+  if (motivo === 'sem_justa') {
+    if (tipoAviso === 'indenizado') aviso = (sal / 30) * diasAviso;
+    multaFgts = fgts * 0.40;
+  } else if (motivo === 'acordo') {
+    if (tipoAviso === 'indenizado') aviso = (sal / 30) * diasAviso * 0.5;
+    multaFgts = fgts * 0.20;
+  }
+
+  const total = saldoSal + decimo + feriasProp + feriasVenc + aviso + multaFgts;
+  box.style.display = 'block';
+  box.innerHTML = `
+    <h3>Estimativa bruta de verbas rescisórias</h3>
+    <div class="result-row"><span>Saldo de salário (${dias} dias):</span><span>${brl(saldoSal)}</span></div>
+    <div class="result-row"><span>13º proporcional (${avos13}/12):</span><span>${brl(decimo)}</span></div>
+    <div class="result-row"><span>Férias proporcionais (${avosFerias}/12) + 1/3:</span><span>${brl(feriasProp)}</span></div>
+    ${feriasVenc > 0 ? `<div class="result-row"><span>Férias adquiridas não gozadas + 1/3:</span><span>${brl(feriasVenc)}</span></div>` : ''}
+    ${aviso > 0 ? `<div class="result-row"><span>Aviso prévio indenizado (${motivo === 'acordo' ? '50% de' : ''} ${diasAviso} dias):</span><span>${brl(aviso)}</span></div>` : ''}
+    ${multaFgts > 0 ? `<div class="result-row"><span>Indenização do FGTS:</span><span>${brl(multaFgts)}</span></div>` : ''}
+    <div class="result-row"><span>Total bruto estimado:</span><span>${brl(total)}</span></div>
+    <p class="note">Estimativa simplificada. O aviso é calculado como indenizado apenas quando essa opção está selecionada; no acordo, considera-se metade do aviso indenizado. Informe os avos já considerando eventual projeção do aviso. A multa depende da base rescisória efetiva do FGTS. Férias fora do prazo concessivo, médias salariais, adicionais, descontos, convenção coletiva e outras verbas podem alterar o resultado.</p>
+  `;
+  adicionarAviso(box);
+}
+
+function calcSeguro() {
+  const sal = Number(document.getElementById('seg-sal').value);
+  const vez = document.getElementById('seg-vez').value;
+  const meses = Number(document.getElementById('seg-meses').value);
+  const box = document.getElementById('res-seguro');
+  if (!Number.isFinite(sal) || !Number.isFinite(meses) || sal <= 0 || meses < 0 || meses > 36) {
+    box.innerHTML = '<p class="note">Informe uma média salarial maior que zero e um tempo trabalhado entre 0 e 36 meses.</p>';
+    box.style.display = 'block';
+    return;
+  }
+
+  const pisoProjetado2027 = 1743;
+  const teto2026 = 2518.65;
+  let parcela2026;
+  if (sal <= 2222.17) parcela2026 = sal * 0.8;
+  else if (sal <= 3703.99) parcela2026 = 1777.74 + ((sal - 2222.17) * 0.5);
+  else parcela2026 = teto2026;
+  const parcela = Math.max(pisoProjetado2027, Math.min(teto2026, parcela2026));
+
+  let qtd = 0;
+  if (vez === '1') {
+    if (meses >= 24) qtd = 5;
+    else if (meses >= 12) qtd = 4;
+  } else if (vez === '2') {
+    if (meses >= 24) qtd = 5;
+    else if (meses >= 12) qtd = 4;
+    else if (meses >= 9) qtd = 3;
+  } else {
+    if (meses >= 24) qtd = 5;
+    else if (meses >= 12) qtd = 4;
+    else if (meses >= 6) qtd = 3;
+  }
+
+  box.style.display = 'block';
+  if (qtd === 0) {
+    box.innerHTML = `<h3>Tempo informado insuficiente</h3><p class="note">Pelos limites simplificados desta simulação, o tempo informado não alcança o mínimo da ${vez}ª solicitação. A elegibilidade também depende das janelas de tempo legais e dos demais requisitos.</p>`;
+  } else {
+    box.innerHTML = `
+      <h3>Simulação provisória do seguro-desemprego</h3>
+      <div class="result-row"><span>Quantidade estimada de parcelas:</span><span>${qtd}</span></div>
+      <div class="result-row"><span>Valor estimado por parcela:</span><span>${brl(parcela)}</span></div>
+      <div class="result-row"><span>Total estimado:</span><span>${brl(parcela * qtd)}</span></div>
+      <p class="note">A tabela de faixas e o teto usados são os oficiais de 2026; o piso de R$ 1.743 é apenas projetado para 2027. A tabela completa de 2027 ainda precisa ser publicada pelo MTE. O campo de meses não valida sozinho as janelas de 18 ou 12 meses exigidas para cada solicitação.</p>
+    `;
+  }
+  adicionarAviso(box);
+}
+
+function calcFerias() {
+  const sal = Number(document.getElementById('fer-sal').value);
+  const diasSelecionados = Number(document.getElementById('fer-dias').value);
+  const abono = document.getElementById('fer-abono').value;
+  const box = document.getElementById('res-ferias');
+  if (!Number.isFinite(sal) || sal <= 0) {
+    box.innerHTML = '<p class="note">Informe um salário bruto maior que zero.</p>';
+    box.style.display = 'block';
+    return;
+  }
+  const diasDescanso = abono === 'sim' ? 20 : diasSelecionados;
+  const diasAbono = abono === 'sim' ? 10 : 0;
+  const valorFerias = (sal / 30) * diasDescanso;
+  const tercoFerias = valorFerias / 3;
+  const valorAbono = (sal / 30) * diasAbono;
+  const tercoAbono = valorAbono / 3;
+  const bruto = valorFerias + tercoFerias + valorAbono + tercoAbono;
+
+  box.style.display = 'block';
+  box.innerHTML = `
+    <h3>Resumo estimado das férias</h3>
+    <div class="result-row"><span>Remuneração dos dias de descanso (${diasDescanso}):</span><span>${brl(valorFerias)}</span></div>
+    <div class="result-row"><span>1/3 constitucional sobre férias:</span><span>${brl(tercoFerias)}</span></div>
+    ${diasAbono ? `<div class="result-row"><span>Abono pecuniário (${diasAbono} dias):</span><span>${brl(valorAbono)}</span></div><div class="result-row"><span>1/3 sobre o abono:</span><span>${brl(tercoAbono)}</span></div>` : ''}
+    <div class="result-row"><span>Total bruto estimado:</span><span>${brl(bruto)}</span></div>
+    <p class="note">A opção de abono considera a venda de 10 dias de um período de 30 dias, com descanso de 20 dias. Não são estimados descontos de INSS ou IRRF; o tratamento tributário depende das parcelas e da situação concreta.</p>
+  `;
+  adicionarAviso(box);
+}
+
+function calcJuros() {
+  const ini = Number(document.getElementById('jur-ini').value);
+  const men = Number(document.getElementById('jur-men').value);
+  const taxa = Number(document.getElementById('jur-taxa').value) / 100;
+  const anos = Number(document.getElementById('jur-anos').value);
+  const box = document.getElementById('res-juros');
+  if (![ini, men, taxa, anos].every(Number.isFinite) || ini < 0 || men < 0 || taxa < 0 || anos < 1 || anos > 60) {
+    box.innerHTML = '<p class="note">Informe valores não negativos e um período entre 1 e 60 anos.</p>';
+    box.style.display = 'block';
+    return;
+  }
+  const meses = Math.round(anos * 12);
+  let total = ini;
+  for (let i = 0; i < meses; i++) total = total * (1 + taxa) + men;
+  const investido = ini + men * meses;
+  const juros = total - investido;
+
+  box.style.display = 'block';
+  box.innerHTML = `
+    <h3>Projeção em ${anos} ano(s)</h3>
+    <div class="result-row"><span>Total investido:</span><span>${brl(investido)}</span></div>
+    <div class="result-row"><span>Rendimento estimado:</span><span>${brl(juros)}</span></div>
+    <div class="result-row"><span>Patrimônio final:</span><span>${brl(total)}</span></div>
+    <p class="note">Aportes considerados ao final de cada mês. Taxa constante durante todo o período; não inclui inflação, impostos, tarifas ou variação de rentabilidade.</p>
+  `;
+  adicionarAviso(box);
+}
+
+function calcCDB() {
+  const valRaw = document.getElementById('cdb-val').value;
+  const mesesRaw = document.getElementById('cdb-meses').value;
+  const cdiRaw = document.getElementById('cdb-cdi').value;
+  const selicRaw = document.getElementById('cdb-selic').value;
+  const val = Number(valRaw);
+  const meses = Number(mesesRaw);
+  const cdiAnual = Number(cdiRaw) / 100;
+  const selicAnual = Number(selicRaw) / 100;
+  const box = document.getElementById('res-cdb');
+  if ([valRaw, mesesRaw, cdiRaw, selicRaw].some(v => v === '') || ![val, meses, cdiAnual, selicAnual].every(Number.isFinite) || val <= 0 || meses < 1 || meses > 360 || cdiAnual < 0 || selicAnual < 0 || cdiAnual > 1 || selicAnual > 1) {
+    box.innerHTML = '<p class="note">Informe um valor investido maior que zero, prazo entre 1 e 360 meses e taxas CDI/Selic válidas.</p>';
+    box.style.display = 'block';
+    return;
+  }
+
+  const taxaPoupMes = selicAnual > 0.085 ? 0.005 : Math.pow(1 + selicAnual * 0.7, 1 / 12) - 1;
+  const finalPoup = val * Math.pow(1 + taxaPoupMes, meses);
+  const taxaCdiMes = Math.pow(1 + cdiAnual, 1 / 12) - 1;
+  const brutoCdb = val * Math.pow(1 + taxaCdiMes, meses);
+  const lucroBruto = Math.max(0, brutoCdb - val);
+  const prazoDias = meses * 30;
+  const aliqIR = prazoDias <= 180 ? 0.225 : prazoDias <= 360 ? 0.20 : prazoDias <= 720 ? 0.175 : 0.15;
+  const finalCdb = val + lucroBruto * (1 - aliqIR);
+  const diferenca = finalCdb - finalPoup;
+
+  box.style.display = 'block';
+  box.innerHTML = `
+    <h3>Comparativo após ${meses} meses</h3>
+    <div class="result-row"><span>Total estimado na poupança:</span><span>${brl(finalPoup)}</span></div>
+    <div class="result-row"><span>Total estimado no CDB 100% CDI (líquido de IR):</span><span>${brl(finalCdb)}</span></div>
+    <div class="result-row"><span>Diferença estimada (CDB − poupança):</span><span>${diferenca >= 0 ? '+' : '−'} ${brl(Math.abs(diferenca))}</span></div>
+    <p class="note">Estimativa com taxas constantes e capitalização mensal. O cálculo da poupança não inclui TR; a rentabilidade real pode ser maior. O IR é aproximado por meses de 30 dias e não considera IOF para prazos inferiores a 30 dias. CDB e poupança podem ter regras, liquidez, custos e riscos diferentes.</p>
+  `;
+  adicionarAviso(box);
+}
+
+function loadAdsense() {
+  const { publisherId, slots } = ADSENSE_CONFIG;
+  const slotEntries = [
+    { container: 'ad-top', slot: slots.top },
+    { container: 'ad-bottom', slot: slots.bottom }
+  ];
+  if (publisherId === 'ca-pub-XXXXXXXXXXXXXXXX' || slotEntries.some(item => item.slot.startsWith('ID_DO_SLOT_'))) return;
+  if (document.querySelector('script[data-adsense-loader]')) return;
+
+  slotEntries.forEach(item => {
+    const container = document.getElementById(item.container);
+    if (!container) return;
+    container.querySelector('.ad-placeholder')?.remove();
+    const unit = document.createElement('ins');
+    unit.className = 'adsbygoogle';
+    unit.style.display = 'block';
+    unit.dataset.adClient = publisherId;
+    unit.dataset.adSlot = item.slot;
+    unit.dataset.adFormat = 'auto';
+    unit.dataset.fullWidthResponsive = 'true';
+    container.appendChild(unit);
+  });
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.dataset.adsenseLoader = 'true';
+  script.crossOrigin = 'anonymous';
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`;
+  script.onload = () => {
+    document.querySelectorAll('.adsbygoogle').forEach(() => { (window.adsbygoogle = window.adsbygoogle || []).push({}); });
+  };
+  document.head.appendChild(script);
+}
+
+function setCookieChoice(choice) {
+  localStorage.setItem('site-cookie-choice', choice);
+  document.getElementById('cookie-notice').hidden = true;
+  if (choice === 'accepted') {
+    if (typeof gtag === 'function') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    }
+    loadAdsense();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cookieChoice = localStorage.getItem('site-cookie-choice');
+  const notice = document.getElementById('cookie-notice');
+  if (!cookieChoice) notice.hidden = false;
+  if (cookieChoice === 'accepted') {
+    if (typeof gtag === 'function') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    }
+    loadAdsense();
+  }
+  document.getElementById('cookie-accept').addEventListener('click', () => setCookieChoice('accepted'));
+  document.getElementById('cookie-reject').addEventListener('click', () => setCookieChoice('rejected'));
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => openTab(btn.getAttribute('aria-controls'), btn));
+  });
+
+  const initialTab = location.hash.slice(1);
+  if (initialTab && document.getElementById(initialTab)?.classList.contains('calc-section')) {
+    openTab(initialTab, null, false);
+  }
+});
+
+window.addEventListener('popstate', () => {
+  const id = location.hash.slice(1);
+  if (id && document.getElementById(id)?.classList.contains('calc-section')) openTab(id, null, false);
+});
+</script>
+
+</body>
+</html>
